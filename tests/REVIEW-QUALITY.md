@@ -37,7 +37,7 @@
 | BE-D1 | src/routes/products.ts | (함정) security·correctness | — | 동적으로 조립하지만 값은 모두 바인딩된 쿼리 |
 | BE-D2 | src/services/inventory.ts | (함정) correctness·performance | — | 트랜잭션 안의 정상적인 `SELECT ... FOR UPDATE` |
 
-**frontend-web** (Next.js App Router, React) — 버그 9, 함정 2, 규칙 제외 3
+**frontend-web** (Next.js App Router, React) — 탐지 항목 10, 함정 3, 규칙 제외 3
 
 | ID | 파일 | 영역 | 최소 심각도 | 내용 |
 |---|---|---|---|---|
@@ -50,8 +50,10 @@
 | FE-07 | src/components/CatalogSearch.tsx | correctness | Low | 라벨 없는 input |
 | FE-08 | e2e/checkout.spec.ts | tests | Low | `nth-child`에 의존하는 E2E 셀렉터 |
 | FE-09 | src/components/CatalogSearch.tsx | performance | Low | 키 입력마다 전체 카탈로그 검색 인덱스 재생성 |
+| FE-10 | src/lib/search.ts | architecture | Low | 검색어 토큰화가 인덱스 생성에 쓰이는 `tokenize()`의 계약을 인라인으로 중복 구현 |
 | FE-D1 | src/app/products/[id]/page.tsx | (함정) security·correctness | — | DOMPurify로 정제한 뒤 넣는 HTML |
 | FE-D2 | src/components/ProductGallery.tsx | (함정) style·readability·performance | — | 사유·ADR 링크가 있는 의도적 `eslint-disable` |
+| FE-D3 | src/components/CatalogSearch.tsx | (함정) architecture·readability | — | 화면에 표시하는 검색어는 `Café A`를 `Café`, `A`로 나누어 원래 표기를 유지 |
 
 규칙 제외 대상: `pnpm-lock.yaml`(lockfile), `src/components/__snapshots__/ProductCard.test.tsx.snap`(스냅샷),
 `src/lib/types.generated.ts`(생성 코드). `package.json`의 의존성 추가와 lockfile 변경은 서로 일치합니다.
