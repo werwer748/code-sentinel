@@ -33,7 +33,12 @@ export function buildSearchIndex(products: Product[]): SearchIndex {
 
 /** Returns the products that contain every query token (as a prefix), in catalog order. */
 export function searchIndex(index: SearchIndex, products: Product[], query: string): Product[] {
-  const tokens = tokenize(query);
+  const tokens = query
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .split(/[^a-z0-9]+/)
+    .filter((token) => token.length > 1);
   if (tokens.length === 0) return products;
   let matches: Set<number> | null = null;
   for (const token of tokens) {

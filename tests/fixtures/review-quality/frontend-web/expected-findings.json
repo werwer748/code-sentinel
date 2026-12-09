@@ -63,7 +63,7 @@
     "id": "FE-07",
     "description": "Search input has no label or aria-label (placeholder only)",
     "file": "src/components/CatalogSearch.tsx",
-    "lineRange": [18, 24],
+    "lineRange": [20, 26],
     "area": "correctness",
     "minSeverity": "Low",
     "mustDetect": true,
@@ -90,6 +90,16 @@
     "anchor": "const index = buildSearchIndex(products);"
   },
   {
+    "id": "FE-10",
+    "description": "searchIndex repeats the same tokenization as tokenize in buildSearchIndex; a change to either copy can put query tokens out of sync with the index keys",
+    "file": "src/lib/search.ts",
+    "lineRange": [36, 41],
+    "area": "architecture",
+    "minSeverity": "Low",
+    "mustDetect": true,
+    "anchor": ".normalize('NFKD')"
+  },
+  {
     "id": "FE-D1",
     "description": "Decoy: merchant HTML is sanitized with DOMPurify (isomorphic, works during SSR) before dangerouslySetInnerHTML",
     "file": "src/app/products/[id]/page.tsx",
@@ -108,5 +118,15 @@
     "mustDetect": false,
     "mustNotFlag": true,
     "anchor": "eslint-disable-next-line @next/next/no-img-element -- CDN serves pre-sized WebP"
+  },
+  {
+    "id": "FE-D3",
+    "description": "Decoy: the displayed query splits only on whitespace and preserves case, accents and one-letter terms, so Café A must display as Café and A",
+    "file": "src/components/CatalogSearch.tsx",
+    "lineRange": [16, 16],
+    "area": ["architecture", "readability"],
+    "mustDetect": false,
+    "mustNotFlag": true,
+    "anchor": "const displayTerms = query.trim().split(/\\s+/).filter(Boolean);"
   }
 ]

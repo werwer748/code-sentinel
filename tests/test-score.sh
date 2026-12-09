@@ -331,7 +331,7 @@ count_field() { # <list 출력> <열 번호> <값>
 for name in backend-api frontend-web infra clean-change; do
 	case $name in
 	backend-api) want_md=8 ;;
-	frontend-web) want_md=9 ;;
+	frontend-web) want_md=10 ;;
 	infra) want_md=4 ;;
 	clean-change) want_md=0 ;;
 	esac
