@@ -57,10 +57,11 @@ macOS에서 OpenAI Codex와 Anthropic Claude Code가 함께 쓰는 전역 코드
 | 도구 제한 | 스킬 단위 제한 없음. 세션 단위 샌드박스 | `allowed-tools`는 사전 승인일 뿐 제한이 아님 |
 | frontmatter | `name`, `description` 필수 | `description` 권장 |
 
-**Codex 레거시 경로**
+**Codex CLI 0.165.0 당시의 경로 메모**
 
-- `~/.codex/skills`(`$CODEX_HOME/skills`)는 공식 문서에 없습니다. 다만 Codex 0.165.0의 내장 설치 도구가 이 경로를 쓰므로 여전히 읽힐 가능성이 있습니다(미확인).
-- 같은 이름의 스킬은 병합되지 않고 함께 노출될 수 있습니다.
+당시 내장 설치 도구가 `$CODEX_HOME/skills`(기본 `~/.codex/skills`)를 사용했다는 기록이 있습니다. 해당 경로에서 스킬을 로드하는지는 당시 확인하지 않았습니다.
+
+이 프로젝트는 공식 사용자 경로인 `~/.agents/skills/code-sentinel`에 설치합니다. Codex에서는 이름이 같은 스킬이 각각 표시될 수 있으므로 `doctor.sh`는 레거시 경로에도 같은 이름이 남아 있으면 경고합니다. [Codex 스킬 경로 문서](https://learn.chatgpt.com/docs/build-skills)
 
 **이 전제에서 나오는 결정**
 

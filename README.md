@@ -43,6 +43,13 @@ macOS에서 **OpenAI Codex**와 **Anthropic Claude Code**가 함께 쓰는 읽�
     $code-sentinel --focus security,a11y         /code-sentinel --focus security,a11y
     $code-sentinel 보안 위주로 빠르게            /code-sentinel 보안 위주로 빠르게
 
+일상 리뷰에서 표준 8개 영역과 적용 프로필을 검토하고 Medium 이상 지적을 최대 8건까지 보고받으려면 다음처럼 호출합니다.
+
+    $code-sentinel --depth standard --min-severity medium --max-findings 8
+    /code-sentinel --depth standard --min-severity medium --max-findings 8
+
+심각도 하한과 건수 상한은 보고량을 조절합니다. 검사 비용이 줄어든다는 보장은 없습니다. 상한을 넘으면 기존 규칙대로 심각도와 확신도가 높은 항목부터 싣고 나머지 건수를 표시합니다.
+
 | 항목 | 옵션 | 기본값 |
 |---|---|---|
 | 범위 | `--changes` \| `--staged` \| `--commit [ref]` \| `--pr <n>` \| `--full` | `--changes` |
