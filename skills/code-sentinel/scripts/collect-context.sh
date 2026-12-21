@@ -374,8 +374,8 @@ include_overrides() {
 	return 1
 }
 
-has_generated_header() { # stdin 앞부분에 생성 표시가 있는지
-	head -c 2048 | grep -Eq '@generated|DO NOT EDIT' 2>/dev/null
+has_generated_header() { # snapshot_head가 보낸 첫 2048바이트에서 생성 표시 확인
+	grep -E '@generated|DO NOT EDIT' >/dev/null 2>&1
 }
 
 is_binary_file() { # 작업 트리 파일 앞 8000바이트에 NUL 이 있으면 binary
@@ -1092,7 +1092,7 @@ if [ "$scope" != full ]; then
 		if [ "${F_RULE[$i]}" = lockfile ]; then
 			has_manifest=0
 			for m in package.json Cargo.toml pyproject.toml Pipfile composer.json Gemfile go.mod; do
-				if lock_for_manifest "$m" | grep -qxF "$b" && grep -qxF "$dir$m" "$changed_list"; then has_manifest=1; fi
+				if lock_for_manifest "$m" | grep -xF "$b" >/dev/null && grep -qxF "$dir$m" "$changed_list"; then has_manifest=1; fi
 			done
 			if [ "$has_manifest" -eq 0 ]; then
 				warn "lockfile만 변경됐습니다: $(cquote "$p") (manifest 변경 없음, 의존성 변경 내용을 확인하세요)"

@@ -1112,7 +1112,7 @@ classify_pm() {
 		*)
 			if [ -f "$PKGROOT/.yarnrc.yml" ] || [ -f "$TOP/.yarnrc.yml" ]; then
 				HOOKS=unknown
-			elif [ -f "$PKGROOT/yarn.lock" ] && head -n 5 "$PKGROOT/yarn.lock" | grep -q 'yarn lockfile v1'; then
+			elif [ -f "$PKGROOT/yarn.lock" ] && head -n 5 "$PKGROOT/yarn.lock" | grep 'yarn lockfile v1' >/dev/null; then
 				HOOKS=no
 			else
 				HOOKS=unknown
