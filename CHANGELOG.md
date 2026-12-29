@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-29
+
 ### 변경
 
 - 토큰을 기능에 비해 많이 쓰던 구간 세 곳을 줄임
@@ -17,6 +19,14 @@
 - `test-static.sh`: 문서 줄 수, SKILL.md 표와 실제 파일의 일치, 문서 간 상대 참조 검사 추가
 - shellcheck 경고 정리(동작 변화 없음): 쓰지 않는 변수와 앞 패턴에 가려진 `case` 패턴 제거, 하이픈이 든 문자열 대입에 따옴표, 테스트의 `cd` 실패 시 중단(`|| exit 1`), shellcheck 지시어로 잘못 읽히던 주석 수정
 - 품질 픽스처 기대값: FE-01을 `correctness·architecture`로(Next.js가 비공개 env를 클라이언트 번들에서 비워 토큰은 새지 않고 회원가 표시가 깨짐), IN-02 최소 심각도를 Low로(배포 경로에서 쓰이지 않는 Dockerfile)
+- README 리뷰 품질 항목을 3라운드(2026-10-30) 결과로 갱신. 8개 조합 모두 합격, 해석 일치 5/5, 도구 결함 0, 놓친 항목은 FE-07(Low) 하나. 2라운드 불합격 원인 두 가지는 기대값 재검토로 고쳤고, 이후 토큰 절감 변경은 Claude Code 1회 실행으로만 확인했다고 적음
+- frontend-web 픽스처에 FE-10(검색어 토큰화가 `tokenize()` 계약을 인라인으로 중복 구현)과 FE-D3(표시용 검색어 분할은 원래 표기를 유지하는 오탐 함정)을 추가. architecture 지침은 중복 구현을 보고할 때 기존 헬퍼 이름·위치, 공유 계약, 한쪽만 바뀌었을 때의 영향을 적도록 함
+- 일상 리뷰 호출 예시(`--depth standard --min-severity medium --max-findings 8`)를 README에 추가. standard에서 작은 diff는 변경 줄과 주변 문맥부터 읽고, 공개 API나 공용 헬퍼 계약이 달라질 때만 직접 호출부와 해당 테스트를 읽으며, 인증·권한·결제 경계나 DB 마이그레이션이 바뀌면 deep 리뷰와 사람 검토에서 확인할 조건을 적도록 `principles.md`에 명시
+- `tests/REVIEW-QUALITY.md`에 FE-10 본문과 FE-D3 Low 오탐을 구분하는 오프라인 대조 예시를 추가. SPEC의 Codex 0.165.0 레거시 경로 설명을 당시 메모로 정리
+
+### 수정
+
+- `pipefail`에서 `grep -q`가 입력을 끝까지 읽지 않아 앞단이 SIGPIPE로 실패할 수 있던 경로를 고침. `collect-context.sh`의 생성 파일 표시·lockfile 대응 확인과 `run-verification.sh`의 yarn lockfile v1 확인이 해당함
 
 ## [1.0.0] - 2026-10-29
 
